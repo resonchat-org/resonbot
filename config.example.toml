@@ -1,0 +1,56 @@
+# Set XMPP_PASSWORD outside this file. Non-plugin paths are relative to the working directory.
+jid = "bot@example.org/resonbot"
+owners = ["owner@example.org"]
+passwordEnv = "XMPP_PASSWORD"
+data = "data"
+
+# Trusted local modules, relative to this file. Edit and restart to change the list.
+# Use [] to run without business plugins. Each room still opts in separately.
+plugins = ["./plugins/translate.ts", "./plugins/antispam.ts"]
+# host = "xmpp.example.org"
+# port = 5222
+# directTLS = false
+
+# [[rooms]]
+# jid = "example@muc.example.org"
+# nick = "ResonBot"
+# auto = true
+# pq = true
+# passwordEnv = "ROOM_PASSWORD"
+
+# [models.small]
+# provider = "openai"
+# model = "gpt-4o-mini"
+# keyEnv = "OPENAI_API_KEY"
+
+# Mark services local only when all processing stays inside the trusted deployment.
+# [models.local]
+# locality = "local"
+# provider = "openai-compatible"
+# model = "my-model"
+# baseUrl = "http://127.0.0.1:11434/v1"
+# keyEnv = "LOCAL_MODEL_KEY"
+
+# [decisions.local]
+# locality = "local"
+# url = "http://127.0.0.1:8080"
+# model = "laya-multilingual"
+
+# [collections.manual]
+# trust = "public" # Use "private" for PQ-only agent retrieval.
+# owner = "alice@example.org"
+# type = "local"
+# dir = "documents"
+
+# [collections.graph]
+# trust = "public"
+# locality = "remote"
+# owner = "alice@example.org"
+# type = "graph"
+# url = "http://127.0.0.1:9621"
+# keyEnv = "LIGHTRAG_KEY"
+
+# Build with pnpm run build:pq and set pq = true within each permitted [[rooms]].
+[pq]
+enabled = false
+plugins = [] # Only these installed plugin IDs can receive decrypted events.

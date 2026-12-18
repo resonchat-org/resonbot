@@ -1,0 +1,27 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: npm install -g pnpm@12.4.2
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run format:check
+      - run: pnpm run build
+      - run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+      - run: pnpm run build:pq
+      - run: pnpm run test:pq
+      - run: pnpm run check
+      - run: pnpm test
+      - run: pnpm run test:vendor

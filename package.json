@@ -1,0 +1,35 @@
+{
+  "name": "resonbot",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.4.2",
+  "scripts": {
+    "vendor": "pnpm --filter xmppts build",
+    "build:pq": "pnpm --filter @resonchat/pq-omemo-2 run build:native",
+    "test:pq": "pnpm --filter @resonchat/pq-omemo-2 run test && bun test ./vendor/pq-omemo-2/ts/test/*.test.ts",
+    "dev": "bun --watch apps/resonbot/main.ts",
+    "start": "bun dist/main.js",
+    "build": "pnpm run vendor && bun build.ts",
+    "check": "tsc --noEmit",
+    "test": "bun test ./tests",
+    "test:vendor": "pnpm --filter xmppts exec vitest run",
+    "bench": "bun tests/benchmarks/run.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.10.0",
+    "@earendil-works/pi-ai": "1.10.0",
+    "@resonchat/pq-omemo-2": "workspace:*",
+    "@typesafe-ai/sdk": "0.7.0",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5",
+    "xmppts": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3"
+  }
+}

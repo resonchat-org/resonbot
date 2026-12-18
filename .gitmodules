@@ -1,0 +1,6 @@
+[submodule "vendor/xmppts"]
+	path = vendor/xmppts
+	url = https://github.com/resonchat-org/xmppts
+[submodule "vendor/pq-omemo-2"]
+	path = vendor/pq-omemo-2
+	url = https://github.com/resonchat-org/pq-omemo-2

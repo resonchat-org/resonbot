@@ -1,0 +1,3 @@
+packages:
+  - vendor/xmppts
+  - vendor/pq-omemo-2/ts
